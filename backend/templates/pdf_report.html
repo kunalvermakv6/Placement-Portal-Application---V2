@@ -1,0 +1,22 @@
+<style>
+  body { font-family: sans-serif; padding: 40px; }
+  .header { border-bottom: 2px solid #10b981; margin-bottom: 20px; }
+  .grid { display: flex; flex-wrap: wrap; }
+  .item { width: 50%; margin-bottom: 10px; }
+</style>
+
+<div class="header">
+  <h1>Placement Drive Report</h1>
+  <h2>{{ job.title }}</h2>
+  <p>Company: {{ job.company.company_name }}</p>
+</div>
+
+<div class="grid">
+  <div class="item"><strong>Location:</strong> {{ job.location }}</div>
+  <div class="item"><strong>Package:</strong> {{ job.package }} LPA</div>
+  <div class="item"><strong>Min CGPA:</strong> {{ job.eligibility_cgpa }}</div>
+  <div class="item"><strong>Status:</strong> {{ job.status }}</div>
+</div>
+
+<h3>Job Description</h3>
+<p>{{ job.description }}</p>

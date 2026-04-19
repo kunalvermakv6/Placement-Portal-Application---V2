@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Placement Activity Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      color: #111827;
+      line-height: 1.5;
+    }
+    .card {
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 18px;
+      max-width: 720px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      color: #065f46;
+      font-size: 22px;
+    }
+    .muted {
+      color: #6b7280;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #f9fafb;
+      width: 60%;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Monthly Placement Activity Report</h1>
+    <div class="muted">
+      Report Period: {{ report_start.strftime('%Y-%m-%d') }} to {{ report_end.strftime('%Y-%m-%d') }}<br>
+      Generated At: {{ generated_at.strftime('%Y-%m-%d %H:%M UTC') }}
+    </div>
+
+    <table>
+      <tr>
+        <th>Drives Created</th>
+        <td>{{ stats.drives_created }}</td>
+      </tr>
+      <tr>
+        <th>Drives Approved</th>
+        <td>{{ stats.drives_approved }}</td>
+      </tr>
+      <tr>
+        <th>Drives Closed</th>
+        <td>{{ stats.drives_closed }}</td>
+      </tr>
+      <tr>
+        <th>Applications Submitted</th>
+        <td>{{ stats.applications_submitted }}</td>
+      </tr>
+      <tr>
+        <th>Students Selected</th>
+        <td>{{ stats.students_selected }}</td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>
